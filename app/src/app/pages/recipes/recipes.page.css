@@ -1,0 +1,87 @@
+.page-head h1 {
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+
+.muted {
+  margin: 0.35rem 0 0;
+  color: #6b7280;
+}
+
+.filters {
+  margin-top: 1.1rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto auto;
+  gap: 0.75rem;
+  align-items: end;
+  border: 1px solid #e5e7eb;
+  border-radius: 1.25rem;
+  padding: 1rem;
+  background: #fff;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.label {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.input {
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.9rem;
+  border: 1px solid #e5e7eb;
+  outline: none;
+}
+
+.input:focus {
+  border-color: #fda4af;
+  box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.12);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.6rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.9rem;
+  background: #f9fafb;
+  color: #111827;
+  font-weight: 600;
+  height: 42px;
+}
+
+.reset {
+  height: 42px;
+  border-radius: 0.9rem;
+  border: 1px solid #e5e7eb;
+  background: white;
+  padding: 0 0.9rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.reset:hover {
+  background: #f9fafb;
+}
+
+.list {
+  margin-top: 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.empty {
+  margin-top: 1rem;
+  color: #6b7280;
+}
+
+@media (max-width: 980px) {
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+}

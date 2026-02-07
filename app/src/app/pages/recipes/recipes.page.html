@@ -1,0 +1,54 @@
+<div class="page-head">
+  <h1>Рецепты</h1>
+</div>
+
+<form class="filters" #filtersForm="ngForm">
+  <label class="field">
+    <span class="label">Название</span>
+    <input
+      name="nameQuery"
+      [(ngModel)]="nameQuery"
+      class="input"
+      placeholder="Например, паста"
+      autocomplete="off"
+    />
+  </label>
+
+  <label class="field">
+    <span class="label">Тип</span>
+    <select name="typeFilter" [(ngModel)]="typeFilter" class="input">
+      @for (opt of typeOptions; track opt.value) {
+        <option [value]="opt.value">{{ opt.label }}</option>
+      }
+    </select>
+  </label>
+
+  <label class="field">
+    <span class="label">До (мин)</span>
+    <input
+      name="maxTimeMinutes"
+      [(ngModel)]="maxTimeMinutes"
+      class="input"
+      type="number"
+      min="1"
+      placeholder="Например, 30"
+    />
+  </label>
+
+  <label class="check">
+    <input name="onlyFavorites" [(ngModel)]="onlyFavorites" type="checkbox" />
+    <span>Только избранное</span>
+  </label>
+
+  <button type="button" class="reset" (click)="resetFilters()">Сбросить</button>
+</form>
+
+@if (filteredRecipes().length === 0) {
+  <p class="empty">Ничего не найдено. Попробуйте изменить фильтры.</p>
+} @else {
+  <div class="list">
+    @for (recipe of filteredRecipes(); track recipe.id) {
+      <app-recipe-card [recipe]="recipe" (favoriteToggled)="onFavoriteToggled($event)" />
+    }
+  </div>
+}

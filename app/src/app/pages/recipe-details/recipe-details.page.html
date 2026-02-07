@@ -1,0 +1,55 @@
+@if (recipe; as r) {
+  <div class="head">
+    <div>
+      <h1 class="title">{{ r.name }}</h1>
+      <p class="meta">
+        <span class="pill">{{ r.type }}</span>
+        <span class="dot">•</span>
+        <span>{{ r.cookTimeMinutes | duration }}</span>
+      </p>
+    </div>
+
+    <div class="actions">
+      <app-button variant="ghost" (pressed)="toggleFavorite()">
+        @if (r.isFavorite) {
+          Убрать из избранного
+        } @else {
+          В избранное
+        }
+      </app-button>
+      <a class="link-reset" [routerLink]="['/recipes', r.id, 'edit']">
+        <app-button variant="secondary">Редактировать</app-button>
+      </a>
+    </div>
+  </div>
+
+  <img class="image" [src]="r.image" [alt]="r.name" />
+
+  <p class="desc">{{ r.description }}</p>
+
+  <section class="two">
+    <div class="card">
+      <h2>Ингредиенты</h2>
+      <ul>
+        @for (item of r.ingredients; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Шаги</h2>
+      <ol>
+        @for (step of r.steps; track step) {
+          <li>{{ step }}</li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <a routerLink="/recipes" class="back">← Назад к списку</a>
+} @else {
+  <h1>Рецепт не найден</h1>
+  <p class="desc">Похоже, такого рецепта нет. Проверьте ссылку или вернитесь к списку.</p>
+  <a routerLink="/recipes" class="back">← Назад к рецептам</a>
+}

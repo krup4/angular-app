@@ -1,0 +1,44 @@
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Книга рецептов</h1>
+    <p class="lead">
+      Ищите рецепты, фильтруйте по типу и времени, добавляйте свои. Изменения сохраняются в
+      LocalStorage.
+    </p>
+    <div class="hero-actions">
+      <a routerLink="/recipes" class="link-reset">
+        <app-button variant="primary">Перейти к рецептам</app-button>
+      </a>
+      <a routerLink="/recipes/new" class="link-reset">
+        <app-button variant="ghost">Добавить рецепт</app-button>
+      </a>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="num">{{ allRecipes().length }}</div>
+        <div class="label">всего рецептов</div>
+      </div>
+      <div class="stat">
+        <div class="num">{{ favoritesCount() }}</div>
+        <div class="label">в избранном</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>Популярное</h2>
+    <a routerLink="/recipes" class="small-link">Все рецепты →</a>
+  </div>
+
+  @if (topRecipes().length === 0) {
+    <p class="empty">Пока нет рецептов. Добавьте первый!</p>
+  } @else {
+    <div class="grid">
+      @for (recipe of topRecipes(); track recipe.id) {
+        <app-recipe-card [recipe]="recipe" (favoriteToggled)="onFavoriteToggled($event)" />
+      }
+    </div>
+  }
+</section>

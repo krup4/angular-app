@@ -1,0 +1,13 @@
+<header class="header">
+  <div class="container">
+    <a class="brand" routerLink="/">Книга рецептов</a>
+    <nav class="nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+        >Главная</a
+      >
+      <a routerLink="/recipes" routerLinkActive="active">Рецепты</a>
+      <a routerLink="/recipes/new" routerLinkActive="active">Добавить</a>
+      <a routerLink="/about" routerLinkActive="active">О проекте</a>
+    </nav>
+  </div>
+</header>

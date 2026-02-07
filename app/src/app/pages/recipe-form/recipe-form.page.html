@@ -1,0 +1,90 @@
+<div class="head">
+  <div>
+    @if (isEdit) {
+      <h1>Редактирование</h1>
+      <p class="muted">ID: {{ id }}</p>
+    } @else {
+      <h1>Новый рецепт</h1>
+      <p class="muted">Добавьте рецепт, он сохранится в LocalStorage.</p>
+    }
+  </div>
+
+  <a routerLink="/recipes" class="link-reset">
+    <app-button variant="ghost">К списку</app-button>
+  </a>
+</div>
+
+<form #form="ngForm" class="form" (ngSubmit)="submit(form)">
+  <label class="field">
+    <span class="label">Название</span>
+    <input name="name" [(ngModel)]="model.name" class="input" required minlength="2" />
+  </label>
+
+  <label class="field">
+    <span class="label">URL изображения</span>
+    <input name="image" [(ngModel)]="model.image" class="input" required />
+  </label>
+
+  <label class="field">
+    <span class="label">Описание</span>
+    <textarea
+      name="description"
+      [(ngModel)]="model.description"
+      class="input"
+      rows="3"
+      required
+    ></textarea>
+  </label>
+
+  <div class="row">
+    <label class="field">
+      <span class="label">Тип</span>
+      <select name="type" [(ngModel)]="model.type" class="input" required>
+        @for (opt of typeOptions; track opt.value) {
+          <option [value]="opt.value">{{ opt.label }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="field">
+      <span class="label">Время (мин)</span>
+      <input
+        name="cookTimeMinutes"
+        [(ngModel)]="model.cookTimeMinutes"
+        class="input"
+        type="number"
+        min="1"
+        required
+      />
+    </label>
+
+    <label class="check">
+      <input name="isFavorite" [(ngModel)]="model.isFavorite" type="checkbox" />
+      <span>В избранное</span>
+    </label>
+  </div>
+
+  <label class="field">
+    <span class="label">Ингредиенты (по одному на строку)</span>
+    <textarea name="ingredientsText" [(ngModel)]="ingredientsText" class="input" rows="5"></textarea>
+  </label>
+
+  <label class="field">
+    <span class="label">Шаги (по одному на строку)</span>
+    <textarea name="stepsText" [(ngModel)]="stepsText" class="input" rows="6"></textarea>
+  </label>
+
+  <div class="actions">
+    <app-button type="submit" variant="primary" [disabled]="!form.valid">
+      @if (isEdit) {
+        Сохранить
+      } @else {
+        Добавить
+      }
+    </app-button>
+
+    @if (isEdit) {
+      <app-button variant="danger" (pressed)="remove()">Удалить</app-button>
+    }
+  </div>
+</form>

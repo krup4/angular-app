@@ -1,0 +1,34 @@
+<article class="card" [appHoverHighlight]="'#fff1f2'">
+  <a class="image-link" [routerLink]="['/recipes', recipe().id]">
+    <img class="image" [src]="recipe().image" [alt]="recipe().name" loading="lazy" />
+  </a>
+
+  <div class="body">
+    <div class="top">
+      <div class="meta">
+        <span class="type">{{ recipe().type }}</span>
+        <span class="dot">•</span>
+        <span class="time">{{ recipe().cookTimeMinutes | duration }}</span>
+      </div>
+
+      <button
+        class="fav"
+        type="button"
+        [attr.aria-pressed]="recipe().isFavorite"
+        (click)="favoriteToggled.emit(recipe().id)"
+        title="Избранное"
+      >
+        @if (recipe().isFavorite) {
+          ★
+        } @else {
+          ☆
+        }
+      </button>
+    </div>
+
+    <h3 class="title">
+      <a [routerLink]="['/recipes', recipe().id]">{{ recipe().name }}</a>
+    </h3>
+    <p class="desc">{{ recipe().description }}</p>
+  </div>
+</article>
